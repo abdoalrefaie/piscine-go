@@ -1,1 +1,1 @@
-curl https://01.nextera.education/assets/superhero/all.json | jq '.[] | select(.id == 1) | .connections.relatives' -r
+curl https://01.nextera.education/assets/superhero/all.json | jq --argjson count_val "$HERO_ID" '.[] | select(.id == $count_val) | .connections.relatives' -r
