@@ -1,1 +1,2 @@
-echo -e "R\n"
+R
+echo -e "\n"
