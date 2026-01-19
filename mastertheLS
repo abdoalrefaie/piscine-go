@@ -1,1 +1,1 @@
-ls -t -r -m
+ls -tp | paste -sd "," 
