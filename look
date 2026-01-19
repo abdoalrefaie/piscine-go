@@ -1,1 +1,1 @@
- find -name "r*" && find -name "a*" && find -name "z*a"
+ find -name "r*" && find -name "a*" && find -name "z*a!"
