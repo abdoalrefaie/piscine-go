@@ -1,6 +1,6 @@
 package piscine
 
-import "github.com/01-edu/z01" 
+import "github.com/01-edu/z01"
 
 func PrintComb() {
 	for i := 48; i <= 57; i++ {
