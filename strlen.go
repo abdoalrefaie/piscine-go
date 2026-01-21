@@ -1,7 +1,8 @@
 package piscine
 
+import "unicode/utf8"
+
 func StrLen(s string) int {
-	y := []byte(s)
-	length := len(y) + 1
+	length := utf8.RuneCountInString(s)
 	return length
 }
