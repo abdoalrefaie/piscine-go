@@ -1,8 +1,16 @@
 package piscine
 
-import "unicode/utf8"
-
 func StrLen(s string) int {
-	length := utf8.RuneCountInString(s)
-	return length
+	y := []byte(s)
+	length := len(y)
+	l := 0
+	for i := 0; i < length; i++ {
+		if y[i] < 127 {
+			l++
+		} else {
+			l++
+			i++
+		}
+	}
+	return l
 }
