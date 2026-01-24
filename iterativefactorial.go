@@ -6,7 +6,7 @@ func IterativeFactorial(nb int) int {
 		return 0
 	}
 
-	for i := nb; i >= 2; i-- {
+	for i := nb; i >= 1; i-- {
 		out = out * i
 	}
 	return out
