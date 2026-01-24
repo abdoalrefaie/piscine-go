@@ -1,10 +1,7 @@
 package piscine
 
-import "fmt"
-
 func IterativeFactorial(nb int) int {
 	if nb < 0 && nb > 20 {
-		fmt.Println(nb)
 		return 0
 	}
 	if nb == 0 {
