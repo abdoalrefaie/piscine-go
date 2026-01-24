@@ -14,12 +14,12 @@ func IterativeFactorial(nb int) int {
 
 	for i := 1; i <= nb; i++ {
 		if out > (1<<63-1)/i {
-            return 0 // Overflow detected
-        }
+			return 0 // Overflow detected
+		}
 		out = out * i
 	}
-	if out > (1<<63-1) {
-            return 0 // Overflow detected
-        }
+	if out > (1<<63 - 1) {
+		return 0 // Overflow detected
+	}
 	return out
 }
