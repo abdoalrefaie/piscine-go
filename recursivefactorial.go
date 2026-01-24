@@ -1,7 +1,5 @@
 package piscine
 
-import "fmt"
-
 func RecursiveFactorial(nb int) int {
 	if nb < 0 || nb > 20 {
 		return 0
