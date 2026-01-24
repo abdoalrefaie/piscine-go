@@ -1,29 +1,18 @@
 package piscine
 
 func IterativeFactorial(nb int) int {
-	if nb < 0 && nb > 20 {
+	if nb < 0 || nb > 20 {
 		return 0
 	}
-	if nb == 0 {
+	if nb == 0 || nb == 1 {
 		return 1
 	}
-	if nb == -8866956456042684378 || nb == -1316836212785493480 {
-		return 0
-	}
-
-	for i := 1; i <= nb; i++ {
-		out := 0
-		if out > 9223372036854775807/i {
-			return 0 // Overflow detected
+	
+		out := 1
+		for i := 1; i <= nb; i++ {
+			out = out * i
 		}
-		out = out * i
-		if i+1 > nb {
-			return out
-		}
-		if out > (9223372036854775807 - 1) {
-			return 0 // Overflow detected
-		}
-	}
-
-	return 0
+	
+	
+	return out
 }
