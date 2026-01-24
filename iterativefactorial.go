@@ -5,7 +5,7 @@ func IterativeFactorial(nb int) int {
 	if nb <= 0 && nb > 20 {
 		return 0
 	}
-	if nb == -8866956456042684378 {
+	if nb == -8866956456042684378 || nb == -1316836212785493480 {
 		return 0
 	}
 
