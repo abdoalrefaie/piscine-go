@@ -4,13 +4,13 @@ func NRune(s string, n int) rune {
 	count := 0
 	out := ' '
 	for _, r := range s {
-		count ++
+		count++
 		if count == n {
-			out = r 
+			out = r
 		}
 	}
-	if out == ' '{
+	if out == ' ' {
 		return 0
 	}
-	return out 
+	return out
 }
