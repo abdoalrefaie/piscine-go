@@ -4,6 +4,9 @@ func Index(s string, toFind string) int {
 	check := 0
 	index := -1
 	innerloop := 0
+	if toFind == "" {
+		return 0
+	}
 	for i, r := range s {
 		for z, m := range toFind {
 			if m == r && innerloop == z && check == 0 {
