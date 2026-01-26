@@ -2,7 +2,7 @@ package piscine
 
 func Index(s string, toFind string) int {
 	check := 0
-	index := 0
+	index := -1
 	innerloop := 0
 	for i, r := range s {
 		for z, m := range toFind {
@@ -19,7 +19,7 @@ func Index(s string, toFind string) int {
 			}
 		}
 	}
-	if index > 0 {
+	if index >= 0 {
 		return index
 	}
 	return -1
