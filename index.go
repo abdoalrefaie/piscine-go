@@ -16,6 +16,8 @@ func Index(s string, toFind string) int {
 				break
 			} else if m != r && innerloop == z {
 				index = -1
+				check = 0
+				innerloop = 0
 			}
 		}
 	}
