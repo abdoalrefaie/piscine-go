@@ -15,6 +15,8 @@ func Capitalize(s string) string {
 			} else if ((arr[i] >= 65 && arr[i] <= 90) || (arr[i] >= 48 && arr[i] <= 57)) && firstword == 0 {
 				out = append(out, arr[i])
 				firstword = 1
+			} else if (arr[i] >= 65 && arr[i] <= 90) && firstword == 1 {
+				out = append(out, arr[i]+32)
 			} else {
 				out = append(out, arr[i])
 			}
