@@ -13,7 +13,10 @@ func ConcatParams(args []string) string {
 			out[count] = m[z]
 			count++
 		}
-		out[count] = '\n'
+
+		if i != len(args)-1 {
+			out[count] = '\n'
+		}
 		count++
 	}
 	return string(out)
