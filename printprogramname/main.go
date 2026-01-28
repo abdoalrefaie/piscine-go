@@ -2,6 +2,10 @@ package main
 
 import (
 	"os"
+<<<<<<< HEAD
+=======
+
+>>>>>>> 5179dcc8b2a8fc6fb298557acfd0504bf980fc5f
 	"github.com/01-edu/z01"
 )
 
