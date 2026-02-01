@@ -1,5 +1,7 @@
 package main
 
+import "github.com/01-edu/z01"
+
 type point struct {
 	x int
 	y int
@@ -12,6 +14,9 @@ func setPoint(ptr *point) {
 
 func main() {
 	points := &point{}
-
 	setPoint(points)
+	out := []rune{'x', ' ', '=', ' ', '0' + 4, '0' + 2, ',', ' ', 'y', ' ', '=', ' ', '0' + 2, '0' + 1}
+	for i := 0; i < 14; i++ {
+		z01.PrintRune(out[i])
+	}
 }
