@@ -16,7 +16,7 @@ func main() {
 	points := &point{}
 	setPoint(points)
 	out := []rune{'x', ' ', '=', ' ', '0' + 4, '0' + 2, ',', ' ', 'y', ' ', '=', ' ', '0' + 2, '0' + 1, '\n'}
-	for i := 0; i < 14; i++ {
+	for i := 0; i < 15; i++ {
 		z01.PrintRune(out[i])
 	}
 }
