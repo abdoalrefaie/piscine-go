@@ -1,29 +1,42 @@
-package main // بدل package point
+package main
 
-import (
-	//"fmt"
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
 type point struct {
 	x int
 	y int
 }
 
+// 2. Function that takes a pointer to modify the original struct
 func setPoint(ptr *point) {
 	ptr.x = 42
 	ptr.y = 21
 }
 
+// Helper function to print integers (needed because standard print functions are often restricted)
+func printNum(n int) {
+	if n >= 10 {
+		printNum(n / 10)
+	}
+	z01.PrintRune(rune('0' + n%10))
+}
+
 func main() {
 	points := &point{}
 	setPoint(points)
-	ptr1 := points.x/10 + 48
-	ptrx2 := 2 + 48
-	ptr2 := points.y/10 + 48
-	ptry2 := 1 + 48
-	f := []rune{'x', ' ', '=', ' ', rune(ptr1), rune(ptrx2), ',', ' ', 'y', ' ', '=', ' ', rune(ptr2), rune(ptry2)}
-	for i := 0; i < len(f); i++ {
-		z01.PrintRune(f[i])
-	}
+
+	// Output: x = 42, y = 21
+	z01.PrintRune('x')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+	printNum(points.x)
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	z01.PrintRune('y')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+	printNum(points.y)
+	z01.PrintRune('\n')
 }
