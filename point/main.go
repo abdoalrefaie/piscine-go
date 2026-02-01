@@ -5,12 +5,12 @@ import (
 )
 
 type ptr1 struct {
-		x int
-		y int
-	}
+	x int
+	y int
+}
 
 func setPoint(ptr *int) ptr1 {
-	points := ptr1{x: 42, y: 21} 
+	points := ptr1{x: 42, y: 21}
 	return points
 }
 
@@ -19,5 +19,5 @@ func main() {
 	point := &l
 	points := setPoint(point)
 
-	fmt.Printf("x = %d, y = %d\n",points.x, points.y)
+	fmt.Printf("x = %d, y = %d\n", points.x, points.y)
 }
