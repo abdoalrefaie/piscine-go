@@ -1,4 +1,4 @@
-package main   // بدل package point
+package main // بدل package point
 
 import "github.com/01-edu/z01"
 
@@ -14,7 +14,7 @@ func setPoint(ptr *point) { // Uppercase → public للchecker
 	ptrx2 := 2 + 48
 	ptr2 := ptr.y/10 + 48
 	ptry2 := 1 + 48
-	
+
 	z01.PrintRune('x')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
