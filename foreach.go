@@ -1,7 +1,9 @@
 package piscine
 
+import "github.com/01-edu/z01"
+
 func PrintNbr(x int) {
-	print(x)
+	z01.PrintRune(rune(x) + 48)
 }
 
 func ForEach(f func(int), a []int) {
