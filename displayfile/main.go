@@ -6,7 +6,7 @@ import (
 )
 
 func main() {
-	file, err := os.Open(os.Args[1])
+	file, err := os.Open("quest8.txt")
 
 	if err != nil || len(os.Args) == 1 {
 		fmt.Println("File name missing")
@@ -16,7 +16,7 @@ func main() {
 		fmt.Println("Too many arguments")
 		return
 	}
-	arr := make([]byte, 34)
+	arr := make([]byte, 15)
 	n, _ := file.Read(arr)
 	fmt.Print(string(arr[:n]))
 	defer file.Close()
