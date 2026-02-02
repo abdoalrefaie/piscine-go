@@ -16,7 +16,7 @@ func main() {
 		fmt.Println("Too many arguments")
 		return
 	}
-	arr := make([]byte, 34)
+	arr := make([]byte, 30)
 	file.Read(arr)
 	fmt.Println(string(arr))
 	defer file.Close()
