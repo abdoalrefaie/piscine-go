@@ -18,6 +18,6 @@ func main() {
 	}
 	arr := make([]byte, 30)
 	file.Read(arr)
-	fmt.Println(string(arr))
+	fmt.Print(string(arr))
 	defer file.Close()
 }
