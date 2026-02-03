@@ -11,7 +11,7 @@ func DescendComb() {
 					z01.PrintRune(out[m])
 				}
 			} else {
-				out := []rune{',', ' ' , rune(i/10 + '0'), rune(i%10 + '0'), ' ', rune(z/10 + '0'), rune(z%10 + '0')}
+				out := []rune{',', ' ', rune(i/10 + '0'), rune(i%10 + '0'), ' ', rune(z/10 + '0'), rune(z%10 + '0')}
 				for m := 0; m < len(out); m++ {
 					z01.PrintRune(out[m])
 				}
