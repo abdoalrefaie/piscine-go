@@ -9,14 +9,14 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		if len(out[count]) == 0 {
 			out = append(out, m)
 		}
-		// out[count] = string(' ')
+
 		if r != ' ' {
 			out[count] = out[count] + string(r)
 		} else if r == ' ' {
 			count++
 		}
 	}
-	//fmt.Println(out)
+
 	cburger := 0
 	cwater := 0
 	ccarrot := 0
