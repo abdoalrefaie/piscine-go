@@ -3,11 +3,18 @@ package piscine
 func PodiumPosition(podium [][]string) [][]string {
 	// compare := " "
 	if len(podium) == 0 {
-		return podium
+		return [][]string{}
 	}
+	for i := 0; i < len(podium); i++ {
+		if len(podium[i][0]) == 0 {
+			return [][]string{}
+		}
+	}
+
 	// fmt.Println(len(podium))
 	for i := 0; i < len(podium); i++ {
 		// fmt.Println(podium[i][0])
+
 		for z := 0; z < len(podium)-1; z++ {
 			m := []byte(podium[z][0])
 			f := m[0]
