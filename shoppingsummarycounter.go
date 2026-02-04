@@ -24,6 +24,10 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	// check := 0
 	index = append(index, out[0])
 	for i := 1; i < len(out); i++ {
+
+		if i == len(out)-1 && out[i] == "" {
+			break
+		}
 		for z := i - 1; z >= 0; z-- {
 			if out[z] == out[i] {
 				break
