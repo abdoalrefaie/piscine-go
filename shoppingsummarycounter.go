@@ -41,24 +41,22 @@ func ShoppingSummaryCounter(str string) map[string]int {
 
 	out = append(out, m)
 	for _, r := range str {
-		if len(out[count]) == 0 {
-			out = append(out, m)
-		}
-
 		if r != ' ' {
-			out[count] = out[count] + string(r)
-		} else if r == ' ' {
+			out[count] += string(r)
+		} else {
 			count++
+			out = append(out, m) // ensure new slot exists
 		}
 	}
-	bindex := []string{}
-	for i := 0; i < len(out); i++ {
+
+	bindex := out
+	/*for i := 0; i < len(out); i++ {
 		if i == len(out)-1 && out[i] == "" {
 			break
 		} else {
 			bindex = append(bindex, out[i])
 		}
-	}
+	}*/
 	element := []int{}
 	index := []string{}
 	index = append(index, bindex[0])
