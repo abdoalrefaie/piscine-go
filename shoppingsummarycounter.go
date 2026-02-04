@@ -32,6 +32,11 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 		return lk
 	}
+	if len(str) == 0{
+		lk := map[string]int{
+		}
+		return lk
+	}
 
 	out = append(out, m)
 	for _, r := range str {
