@@ -7,7 +7,7 @@ func PodiumPosition(podium [][]string) [][]string {
 	}
 	for i := 0; i < len(podium); i++ {
 		if len(podium[i][0]) == 0 {
-			return [][]string{}
+			return podium
 		}
 	}
 
