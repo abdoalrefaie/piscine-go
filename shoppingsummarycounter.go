@@ -1,4 +1,4 @@
-package piscine
+/*package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
@@ -18,12 +18,9 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	}
 
 	return result
-}
+}*/
 
-/*
 package piscine
-
-import "fmt"
 
 func ShoppingSummaryCounter(str string) map[string]int {
 	count := 0
@@ -41,7 +38,6 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			count++
 		}
 	}
-	fmt.Println(out)
 	bindex := []string{}
 	for i := 0; i < len(out); i++ {
 		if i == len(out)-1 && out[i] == "" {
@@ -50,18 +46,14 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			bindex = append(bindex, out[i])
 		}
 	}
-	fmt.Println(bindex)
 	element := []int{}
 	index := []string{}
-	// dont := []string{}
-	// dont = append(dont,out[0])
-	// check := 0
+
 	index = append(index, out[0])
 	for i := 1; i < len(out); i++ {
-
-		if i == len(out)-1 && out[i] == "" {
-			break
-		}
+		//if i == len(out)-1 && out[i] == "" {
+		//	break
+		//}
 		for z := i - 1; z >= 0; z-- {
 			if out[z] == out[i] {
 				break
@@ -70,10 +62,10 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			}
 		}
 	}
-	fmt.Println(index)
+
 	for i := 0; i < len(index); i++ {
 		element = append(element, 0)
-		for z := 0; z < len(out); z++ {
+		for z := 0; z < len(bindex); z++ {
 			if out[z] == index[i] {
 				element[i]++
 			}
@@ -86,4 +78,3 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	}
 	return out1
 }
-*/
