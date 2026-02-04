@@ -13,7 +13,6 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	// آخر كلمة (لو موجودة)
 	if word != "" {
 		result[word]++
 	}
