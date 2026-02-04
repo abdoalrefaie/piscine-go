@@ -9,6 +9,11 @@ func PodiumPosition(podium [][]string) [][]string {
 		if len(podium[i][0]) == 0 {
 			return podium
 		}
+		s := []byte(podium[i][0])
+		fv := s[0]
+		if fv > '9' || fv < '0' {
+			return podium
+		}
 	}
 
 	// fmt.Println(len(podium))
