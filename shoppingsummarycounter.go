@@ -17,32 +17,34 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	cburger := 0
-	cwater := 0
-	ccarrot := 0
-	ccoffee := 0
-	cchips := 0
-	for _, r := range out {
-		switch r {
-		case "Burger":
-			cburger++
-		case "Water":
-			cwater++
-		case "Carrot":
-			ccarrot++
-		case "Coffee":
-			ccoffee++
-		case "Chips":
-			cchips++
+	element := []int{}
+	index := []string{}
+	// dont := []string{}
+	// dont = append(dont,out[0])
+	// check := 0
+	index = append(index, out[0])
+	for i := 1; i < len(out); i++ {
+		for z := i - 1; z >= 0; z-- {
+			if out[z] == out[i] {
+				break
+			} else if z == 0 {
+				index = append(index, out[i])
+			}
 		}
 	}
 
-	out1 := map[string]int{
-		"Burger": cburger,
-		"Water":  cwater,
-		"Carrot": ccarrot,
-		"Coffee": ccoffee,
-		"Chips":  cchips,
+	for i := 0; i < len(index); i++ {
+		element = append(element, 0)
+		for z := 0; z < len(out); z++ {
+			if out[z] == index[i] {
+				element[i]++
+			}
+		}
+	}
+
+	out1 := make(map[string]int)
+	for i := 0; i < len(index); i++ {
+		out1[index[i]] = element[i]
 	}
 	return out1
 }
