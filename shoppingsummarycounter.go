@@ -1,6 +1,33 @@
 package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
+	result := make(map[string]int)
+	word := ""
+
+	for i := 0; i < len(str); i++ {
+		if str[i] != ' ' {
+			word += string(str[i])
+		} else if word != "" {
+			result[word]++
+			word = ""
+		}
+	}
+
+	// آخر كلمة (لو موجودة)
+	if word != "" {
+		result[word]++
+	}
+
+	return result
+}
+
+
+/*
+package piscine
+
+import "fmt"
+
+func ShoppingSummaryCounter(str string) map[string]int {
 	count := 0
 	out := []string{}
 	var m string
@@ -16,7 +43,16 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			count++
 		}
 	}
-
+	fmt.Println(out)
+	bindex := []string{}
+	for i := 0; i < len(out); i++ {
+		if i == len(out)-1 && out[i] == "" {
+			break
+		} else {
+			bindex = append(bindex, out[i])
+		}
+	}
+	fmt.Println(bindex)
 	element := []int{}
 	index := []string{}
 	// dont := []string{}
@@ -36,7 +72,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 			}
 		}
 	}
-
+	fmt.Println(index)
 	for i := 0; i < len(index); i++ {
 		element = append(element, 0)
 		for z := 0; z < len(out); z++ {
@@ -52,3 +88,4 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	}
 	return out1
 }
+*/
