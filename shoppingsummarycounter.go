@@ -48,21 +48,19 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	}
 	element := []int{}
 	index := []string{}
-
-	index = append(index, out[0])
-	for i := 1; i < len(out); i++ {
+	index = append(index, bindex[0])
+	for i := 1; i < len(bindex); i++ {
 		//if i == len(out)-1 && out[i] == "" {
 		//	break
 		//}
 		for z := i - 1; z >= 0; z-- {
-			if out[z] == out[i] {
+			if bindex[z] == bindex[i] {
 				break
 			} else if z == 0 {
-				index = append(index, out[i])
+				index = append(index, bindex[i])
 			}
 		}
 	}
-
 	for i := 0; i < len(index); i++ {
 		element = append(element, 0)
 		for z := 0; z < len(bindex); z++ {
