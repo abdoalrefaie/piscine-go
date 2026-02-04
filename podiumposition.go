@@ -1,0 +1,18 @@
+package piscine
+
+func PodiumPosition(podium [][]string) [][]string {
+	// compare := " "
+	for i := 0; i < len(podium)-1; i++ {
+		// fmt.Println(podium[i][0])
+		for z := 0; z < len(podium)-1; z++ {
+			m := []byte(podium[z][0])
+			f := m[0]
+			l := []byte(podium[z+1][0])
+			f1 := l[0]
+			if f > f1 {
+				podium[z][0], podium[z+1][0] = podium[z+1][0], podium[z][0]
+			}
+		}
+	}
+	return podium
+}
