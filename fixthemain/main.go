@@ -20,7 +20,7 @@ func CloseDoor(ptrDoor *Door) bool {
 }
 
 func OpenDoor(ptrDoor *Door) bool {
-	PrintStr("Door Openning...")
+	PrintStr("Door Opening...")
 	ptrDoor.state = "OPEN"
 	return true
 }
