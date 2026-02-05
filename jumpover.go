@@ -1,12 +1,12 @@
 package piscine
 
-import "github.com/01-edu/z01"
-
 func JumpOver(str string) string {
+	out := ""
 	for i, v := range str {
 		if (i+1)%3 == 0 {
-			z01.PrintRune(v)
+			out = out + string(v)
 		}
 	}
-	return "\n"
+	out = out + "\n"
+	return out
 }
