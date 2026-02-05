@@ -11,13 +11,13 @@ func main() {
 	array := [][]byte{}
 	for i := 0; i < len(m); i++ {
 		a = []byte(m[i])
-		array =append(array, []byte{})
-		for z := 0 ; z < len(a) ; z++ {
+		array = append(array, []byte{})
+		for z := 0; z < len(a); z++ {
 			array[i] = append(array[i], a[z])
-			//fmt.Println(string(array[i]))
+			// fmt.Println(string(array[i]))
 		}
 	}
-		
+
 	for i := range array {
 		for j := range array[i] {
 			fmt.Printf("%s ", string(array[i][j]))
@@ -26,45 +26,45 @@ func main() {
 	}
 
 	rows := []int{}
-	for i := 0 ; i < 9 ; i++ {
-		for z := 0 ; z < 9 ; z++ {
-			if array[i][z] == '3'{
+	for i := 0; i < 9; i++ {
+		for z := 0; z < 9; z++ {
+			if array[i][z] == '3' {
 				break
-			} else if array[i][z] != '1' && z==8 {
+			} else if array[i][z] != '1' && z == 8 {
 				rows = append(rows, i)
 			}
-		} 
+		}
 	}
-	//fmt.Println(rows)
+	// fmt.Println(rows)
 
 	col := []int{}
-	for i := 0 ; i < 9 ; i++ {
-		for z := 0 ; z < 9 ; z++ {
-			if array[z][i] == '1'{
+	for i := 0; i < 9; i++ {
+		for z := 0; z < 9; z++ {
+			if array[z][i] == '1' {
 				break
-			} else if array[z][i] != '1' && z==8 {
+			} else if array[z][i] != '1' && z == 8 {
 				col = append(col, i)
 			}
-		} 
+		}
 	}
 
-	//fmt.Println(col)
+	// fmt.Println(col)
 
-	count:=-1
+	count := -1
 	farray := [][]int{}
 	farray = append(farray, []int{})
-	for _,v := range rows {
-		//farray = append(farray, []int{})
-		for _,l := range col {
+	for _, v := range rows {
+		// farray = append(farray, []int{})
+		for _, l := range col {
 			if array[v][l] == '.' {
 				count++
-				fmt.Println(v,l)
-				//if v != 0 && l != 0 {
-					farray[count] = append(farray[count], v , l)
-					farray = append(farray, []int{})	
+				fmt.Println(v, l)
+				// if v != 0 && l != 0 {
+				farray[count] = append(farray[count], v, l)
+				farray = append(farray, []int{})
 				//}
 				//fmt.Println(farray[count])
-			}			
+			}
 		}
 	}
 	fmt.Println(farray)
@@ -75,34 +75,29 @@ func main() {
 		fmt.Println()
 	}
 
-	
-	fmt.Println(possibleBoxes(array, '1')) 
-	
-
+	fmt.Println(possibleBoxes(array, '1'))
 }
-
 
 func possibleBoxes(grid [][]byte, ch byte) []int {
-    has := [9]bool{} // has[box] = true if box contains ch
+	has := [9]bool{} // has[box] = true if box contains ch
 
-    // scan grid once
-    for r := 0; r < 9; r++ {
-        for c := 0; c < 9; c++ {
-            if grid[r][c] == ch {
-                box := (r/3)*3 + (c/3)
-                has[box] = true
-            }
-        }
-    }
+	// scan grid once
+	for r := 0; r < 9; r++ {
+		for c := 0; c < 9; c++ {
+			if grid[r][c] == ch {
+				box := (r/3)*3 + (c / 3)
+				has[box] = true
+			}
+		}
+	}
 
-    // collect boxes that do NOT contain ch
-    res := []int{}
-    for box := 0; box < 9; box++ {
-        if !has[box] {
-            res = append(res, box)
-        }
-    }
+	// collect boxes that do NOT contain ch
+	res := []int{}
+	for box := 0; box < 9; box++ {
+		if !has[box] {
+			res = append(res, box)
+		}
+	}
 
-    return res
+	return res
 }
-

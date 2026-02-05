@@ -21,7 +21,6 @@ var solutions int
 var finalGrid [9][9]int
 
 func main() {
-
 	// ------------------------------------------------
 	// STEP 1: Check number of arguments
 	// We expect exactly 9 rows (arguments)
@@ -102,7 +101,6 @@ isValid checks if a number can be placed in a cell:
 - Not in the same 3x3 box
 */
 func isValid(grid [9][9]int, row, col, num int) bool {
-
 	// Check row and column
 	for i := 0; i < 9; i++ {
 		if grid[row][i] == num {
@@ -135,7 +133,6 @@ We temporarily remove a number and check if it can be placed again.
 func isGridValid(grid [9][9]int) bool {
 	for i := 0; i < 9; i++ {
 		for j := 0; j < 9; j++ {
-
 			if grid[i][j] != 0 {
 				num := grid[i][j]
 				grid[i][j] = 0
@@ -166,7 +163,6 @@ Algorithm:
 5) Count how many solutions we find
 */
 func solve(grid *[9][9]int) {
-
 	// If we already found more than one solution, stop
 	if solutions > 1 {
 		return
@@ -174,13 +170,11 @@ func solve(grid *[9][9]int) {
 
 	for row := 0; row < 9; row++ {
 		for col := 0; col < 9; col++ {
-
 			// Find first empty cell
 			if grid[row][col] == 0 {
 
 				// Try numbers 1 to 9
 				for num := 1; num <= 9; num++ {
-
 					// Check if number is allowed
 					if isValid(*grid, row, col, num) {
 
