@@ -1,89 +1,54 @@
-/*package piscine
-
-func ShoppingSummaryCounter(str string) map[string]int {
-	result := make(map[string]int)
-	word := ""
-
-	for i := 0; i < len(str); i++ {
-		if str[i] != ' ' {
-			word += string(str[i])
-		} else if word != "" {
-			result[word]++
-			word = ""
-		}
-	}
-
-	if word != "" {
-		result[word]++
-	}
-
-	return result
-}*/
-
 package piscine
 
+// ShoppingSummaryCounter counts the occurrences of each word in the input string.
 func ShoppingSummaryCounter(str string) map[string]int {
-	count := 0
-	out := []string{}
-	var m string
-	if str == " " {
-		lk := map[string]int{
-			"": 2,
-		}
-		return lk
-	}
+	// Handle edge cases
 	if len(str) == 0 {
-		lk := map[string]int{
-			"": 1,
-		}
-		return lk
+		return map[string]int{"": 1}
+	}
+	if str == " " {
+		return map[string]int{"": 2}
 	}
 
-	out = append(out, m)
+	// Step 1: Split string into words manually
+	words := []string{""} // start with one empty word
+	count := 0
 	for _, r := range str {
 		if r != ' ' {
-			out[count] += string(r)
+			words[count] += string(r) // add character to current word
 		} else {
 			count++
-			out = append(out, m) // ensure new slot exists
+			words = append(words, "") // start a new word
 		}
 	}
 
-	bindex := out
-	/*for i := 0; i < len(out); i++ {
-		if i == len(out)-1 && out[i] == "" {
-			break
-		} else {
-			bindex = append(bindex, out[i])
-		}
-	}*/
-	element := []int{}
-	index := []string{}
-	index = append(index, bindex[0])
-	for i := 1; i < len(bindex); i++ {
-		//if i == len(out)-1 && out[i] == "" {
-		//	break
-		//}
-		for z := i - 1; z >= 0; z-- {
-			if bindex[z] == bindex[i] {
+	// Step 2: Count occurrences of each unique word
+	uniqueWords := []string{}
+	for i, w := range words {
+		// check if this word is already in uniqueWords
+		found := false
+		for z := 0; z < i; z++ {
+			if words[z] == w {
+				found = true
 				break
-			} else if z == 0 {
-				index = append(index, bindex[i])
 			}
 		}
-	}
-	for i := 0; i < len(index); i++ {
-		element = append(element, 0)
-		for z := 0; z < len(bindex); z++ {
-			if out[z] == index[i] {
-				element[i]++
-			}
+		if !found {
+			uniqueWords = append(uniqueWords, w)
 		}
 	}
 
-	out1 := make(map[string]int)
-	for i := 0; i < len(index); i++ {
-		out1[index[i]] = element[i]
+	// Step 3: Build map with counts
+	counts := make(map[string]int)
+	for _, w := range uniqueWords {
+		c := 0
+		for _, v := range words {
+			if v == w {
+				c++
+			}
+		}
+		counts[w] = c
 	}
-	return out1
+
+	return counts
 }

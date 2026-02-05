@@ -2,8 +2,7 @@ package piscine
 
 func MakeRange(min, max int) []int {
 	if min >= max {
-		var ran []int
-		return ran
+		return []int{}
 	}
 	outrang := make([]int, max-min)
 	count := min

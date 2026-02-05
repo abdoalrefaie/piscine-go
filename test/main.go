@@ -2,11 +2,12 @@ package main
 
 import (
 	"fmt"
-
 	"piscine"
 )
 
 func main() {
-	fmt.Println(piscine.AppendRange(5, 10))
-	fmt.Println(piscine.AppendRange(10, 5))
+	fmt.Print(piscine.JumpOver("1010101010"))
+	fmt.Print(piscine.JumpOver(""))
+	fmt.Print(piscine.JumpOver("t w e l v e"))
+	fmt.Print(piscine.JumpOver("12"))
 }
