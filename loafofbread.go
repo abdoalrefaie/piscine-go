@@ -17,7 +17,7 @@ func LoafOfBread(str string) string {
 	count := 0
 	for i, v := range str {
 		// fmt.Println(i)
-		if i == 0 && v == ' '{
+		if i == 0 && v == ' ' {
 			continue
 		}
 		if (count+1)%6 != 0 && i != 0 && v == ' ' {
