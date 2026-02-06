@@ -7,7 +7,7 @@ func LoafOfBread(str string) string {
 			str1 = str1 + string(v)
 		}
 	}*/
-	if str == " " {
+	if str == " " || str == "" {
 		return "\n"
 	}
 	if len(str) < 5 {
