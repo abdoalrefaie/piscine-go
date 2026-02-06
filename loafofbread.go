@@ -20,8 +20,10 @@ func LoafOfBread(str string) string {
 		if (count+1)%6 != 0 && i != 0 && v == ' ' {
 			continue
 		}
-		if (count+1)%6 == 0 && i != 0 {
+		if (count+1)%6 == 0 && i != 0 && i != len(str)-1 {
 			str2 = str2 + " "
+		} else if (count+1)%6 == 0 && i != 0 && i == len(str)-1 {
+			str2 = str2
 		} else {
 			str2 = str2 + string(v)
 		}
