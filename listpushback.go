@@ -1,14 +1,14 @@
 package piscine
 
-type NodeL struct {
+/* type NodeL struct {
 	Data interface{}
 	Next *NodeL
-}
+} */
 
-type List struct {
+/* type List struct {
 	Head *NodeL
 	Tail *NodeL
-}
+} */
 
 func ListPushBack(l *List, data interface{}) {
 	nn := &NodeL{Data: data}
