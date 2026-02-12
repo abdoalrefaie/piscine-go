@@ -1,6 +1,29 @@
 package piscine
 
 func SplitWhiteSpaces(s string) []string {
+	out := []string{}
+	if s == "" {
+		return out
+	}
+	count := 0
+	space := false
+	for i, v := range s {
+		if i == 0 {
+			out = append(out, "")
+		}
+		if v != ' ' && v != '\n' && v != '\t' {
+			out[count] = out[count] + string(v)
+			space = false
+		} else if space == false {
+			count++
+			out = append(out, "")
+			space = true
+		}
+	}
+	return out
+}
+
+/* func SplitWhiteSpaces(s string) []string {
 	str := []byte{}
 	out := []string{}
 	for _, v := range s {
@@ -19,4 +42,4 @@ func SplitWhiteSpaces(s string) []string {
 		out = append(out, string(str))
 	}
 	return out
-}
+} */
