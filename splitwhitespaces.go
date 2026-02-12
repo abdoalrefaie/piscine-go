@@ -20,7 +20,14 @@ func SplitWhiteSpaces(s string) []string {
 			space = true
 		}
 	}
-	return out
+	out1 := []string{}
+	for i := 0; i < len(out); i++ {
+		if out[i] != "" {
+			out1 = append(out1, out[i])
+		}
+	}
+
+	return out1
 }
 
 /* func SplitWhiteSpaces(s string) []string {
