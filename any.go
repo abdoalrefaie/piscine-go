@@ -1,12 +1,11 @@
 package piscine
 
+// Any returns true if the function f returns true for at least one element in the slice.
 func Any(f func(string) bool, a []string) bool {
-	out := false
 	for _, v := range a {
-		m := f(v)
-		if m == true {
-			return m
+		if f(v) {
+			return true
 		}
 	}
-	return out
+	return false
 }

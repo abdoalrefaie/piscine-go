@@ -1,17 +1,11 @@
 package piscine
 
+// IsNumeric returns true if the string contains only numeric characters (0-9).
 func IsNumeric(s string) bool {
-	arr := []byte(s)
-	length := len(arr)
-	upper := false
-	for i := 0; i < length; i++ {
-		if arr[i] >= 48 && arr[i] <= 57 {
-			upper = true
-		} else {
-			upper = false
-			break
-
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
 		}
 	}
-	return upper
+	return len(s) > 0
 }

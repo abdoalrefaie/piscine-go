@@ -5,18 +5,15 @@ import (
 	"os"
 )
 
-
-// Count how many solutions we find
+// solutions counts how many valid solutions are found during backtracking.
 var solutions int
 
-// Store the valid solution (only one allowed)
+// finalGrid stores the single valid solution (only one solution is allowed).
 var finalGrid [9][9]int
 
+// somo is a Sudoku solver that reads a 9x9 grid from command-line arguments,
+// validates it, solves it using backtracking, and prints the unique solution.
 func main() {
-	// ------------------------------------------------
-	// STEP 1: Check number of arguments
-	// We expect exactly 9 rows (arguments)
-	// ------------------------------------------------
 	if len(os.Args) != 10 {
 		fmt.Println("Error")
 		return
@@ -24,16 +21,9 @@ func main() {
 
 	var grid [9][9]int
 
-	// ------------------------------------------------
-	// STEP 2: Parse input and build the grid
-	// '.'  -> empty cell (0)
-	// '1-9' -> numbers
-	// Anything else -> Error
-	// ------------------------------------------------
 	for i := 0; i < 9; i++ {
 		row := os.Args[i+1]
 
-		// Each row must have exactly 9 characters
 		if len(row) != 9 {
 			fmt.Println("Error")
 			return
@@ -53,10 +43,6 @@ func main() {
 		}
 	}
 
-	// ------------------------------------------------
-	// STEP 3: Validate the initial grid
-	// Check if the given numbers already break sudoku rules
-	// ------------------------------------------------
 	if !isGridValid(grid) {
 		fmt.Println("Error")
 		return
@@ -65,29 +51,16 @@ func main() {
 	solve(&grid)
 
 	if solutions != 1 {
-		fmt.Println("momo")
 		fmt.Println("Error")
 		return
 	}
 
-	// ------------------------------------------------
-	// STEP 6: Print the final solved grid
-	// ------------------------------------------------
 	printGrid(finalGrid)
 }
 
-// ==================================================
-// RULES SECTION
-// ==================================================
-
-/*
-isValid checks if a number can be placed in a cell:
-- Not in the same row
-- Not in the same column
-- Not in the same 3x3 box
-*/
+// isValid checks if a number can be placed at the given position.
+// It verifies the row, column, and 3x3 box constraints.
 func isValid(grid [9][9]int, row, col, num int) bool {
-	// Check row and column
 	for i := 0; i < 9; i++ {
 		if grid[row][i] == num {
 			return false
@@ -97,7 +70,6 @@ func isValid(grid [9][9]int, row, col, num int) bool {
 		}
 	}
 
-	// Check 3x3 box
 	startRow := (row / 3) * 3
 	startCol := (col / 3) * 3
 
@@ -112,10 +84,8 @@ func isValid(grid [9][9]int, row, col, num int) bool {
 	return true
 }
 
-/*
-isGridValid checks the initial grid for conflicts.
-We temporarily remove a number and check if it can be placed again.
-*/
+// isGridValid validates the initial grid by temporarily removing each number
+// and checking if it can be placed again at the same position.
 func isGridValid(grid [9][9]int) bool {
 	for i := 0; i < 9; i++ {
 		for j := 0; j < 9; j++ {
@@ -134,70 +104,39 @@ func isGridValid(grid [9][9]int) bool {
 	return true
 }
 
-// ==================================================
-// SOLVER SECTION (BACKTRACKING)
-// ==================================================
-
-/*
-solve tries to fill the sudoku grid using backtracking.
-
-Algorithm:
-1) Find an empty cell (0)
-2) Try numbers from 1 to 9
-3) If a number is valid, place it and continue recursively
-4) If no number works, backtrack (remove number)
-5) Count how many solutions we find
-*/
+// solve attempts to fill the grid using backtracking.
+// It stops early if more than one solution is found.
 func solve(grid *[9][9]int) {
-	// If we already found more than one solution, stop
 	if solutions > 1 {
 		return
 	}
 
 	for row := 0; row < 9; row++ {
 		for col := 0; col < 9; col++ {
-			// Find first empty cell
 			if grid[row][col] == 0 {
 
-				// Try numbers 1 to 9
 				for num := 1; num <= 9; num++ {
-					// Check if number is allowed
 					if isValid(*grid, row, col, num) {
 
-						// Place number
 						grid[row][col] = num
-
-						// Continue solving
 						solve(grid)
-
-						// Backtrack (remove number)
 						grid[row][col] = 0
 					}
 				}
 
-				// Important:
-				// If no number fits here, stop and backtrack
 				return
 			}
 		}
 	}
 
-	// If no empty cells left, we found a solution
 	solutions++
 	finalGrid = *grid
 }
 
-// ==================================================
-// OUTPUT SECTION
-// ==================================================
-
-/*
-printGrid prints the solved sudoku in the required format
-*/
+// printGrid prints the solved Sudoku grid in the required format.
 func printGrid(grid [9][9]int) {
 	for i := 0; i < 9; i++ {
 		for j := 0; j < 9; j++ {
-
 			if j > 0 {
 				fmt.Print(" ")
 			}

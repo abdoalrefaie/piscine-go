@@ -1,8 +1,9 @@
 package piscine
 
 // ShoppingSummaryCounter counts the occurrences of each word in the input string.
+// Words are separated by spaces. Empty strings and strings containing only a space
+// have special handling: an empty string returns map{"": 1}, a single space returns map{"": 2}.
 func ShoppingSummaryCounter(str string) map[string]int {
-	// Handle edge cases
 	if len(str) == 0 {
 		return map[string]int{"": 1}
 	}
@@ -10,22 +11,19 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		return map[string]int{"": 2}
 	}
 
-	// Step 1: Split string into words manually
-	words := []string{""} // start with one empty word
+	words := []string{""}
 	count := 0
 	for _, r := range str {
 		if r != ' ' {
-			words[count] += string(r) // add character to current word
+			words[count] += string(r)
 		} else {
 			count++
-			words = append(words, "") // start a new word
+			words = append(words, "")
 		}
 	}
 
-	// Step 2: Count occurrences of each unique word
 	uniqueWords := []string{}
 	for i, w := range words {
-		// check if this word is already in uniqueWords
 		found := false
 		for z := 0; z < i; z++ {
 			if words[z] == w {
@@ -38,7 +36,6 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	// Step 3: Build map with counts
 	counts := make(map[string]int)
 	for _, w := range uniqueWords {
 		c := 0

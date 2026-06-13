@@ -5,15 +5,16 @@ import (
 	"os"
 )
 
-// Count how many solutions we find
+// solutions counts how many valid solutions are found during backtracking.
 var solutions int
 
-// Store the valid solution (only one allowed)
+// finalGrid stores the single valid solution (only one solution is allowed).
 var finalGrid [9][9]int
 
+// Sudoku2 is a Sudoku solver that reads a 9x9 grid from command-line arguments,
+// validates it, solves it using backtracking, and prints the unique solution.
 func main() {
 
-	// STEP 1: Check number of arguments (must be 9 rows)
 	if len(os.Args) != 10 {
 		fmt.Println("Error")
 		return
@@ -21,7 +22,6 @@ func main() {
 
 	var grid [9][9]int
 
-	// STEP 2: Parse input
 	for i := 0; i < 9; i++ {
 		row := os.Args[i+1]
 
@@ -44,31 +44,25 @@ func main() {
 		}
 	}
 
-	// STEP 3: Validate initial grid
 	if !isGridValid(grid) {
 		fmt.Println("Error")
 		return
 	}
 
-	// STEP 4: Solve using backtracking
 	solve(&grid)
 
-	// STEP 5: Must have exactly ONE solution
 	if solutions != 1 {
 		fmt.Println("Error")
 		return
 	}
 
-	// STEP 6: Print solution
 	printGrid(finalGrid)
 }
 
-// --------------------------------------------------
-// Check if a number can be placed in a position
-// --------------------------------------------------
+// isValid checks if a number can be placed at the given position
+// by verifying row, column, and 3x3 box constraints.
 func isValid(grid [9][9]int, row, col, num int) bool {
 
-	// Check row and column
 	for i := 0; i < 9; i++ {
 		if grid[row][i] == num {
 			return false
@@ -78,7 +72,6 @@ func isValid(grid [9][9]int, row, col, num int) bool {
 		}
 	}
 
-	// Check 3x3 box
 	startRow := (row / 3) * 3
 	startCol := (col / 3) * 3
 
@@ -93,9 +86,7 @@ func isValid(grid [9][9]int, row, col, num int) bool {
 	return true
 }
 
-// --------------------------------------------------
-// Validate the initial grid (no conflicts)
-// --------------------------------------------------
+// isGridValid validates the initial grid for any conflicts.
 func isGridValid(grid [9][9]int) bool {
 	for i := 0; i < 9; i++ {
 		for j := 0; j < 9; j++ {
@@ -115,12 +106,9 @@ func isGridValid(grid [9][9]int) bool {
 	return true
 }
 
-// --------------------------------------------------
-// Solve sudoku using backtracking
-// --------------------------------------------------
+// solve fills the grid using backtracking. Stops early if more than one solution exists.
 func solve(grid *[9][9]int) {
 
-	// Stop if more than one solution is found
 	if solutions > 1 {
 		return
 	}
@@ -143,14 +131,11 @@ func solve(grid *[9][9]int) {
 		}
 	}
 
-	// One complete solution found
 	solutions++
 	finalGrid = *grid
 }
 
-// --------------------------------------------------
-// Print the grid in the required format
-// --------------------------------------------------
+// printGrid prints the solved Sudoku grid in the required format.
 func printGrid(grid [9][9]int) {
 	for i := 0; i < 9; i++ {
 		for j := 0; j < 9; j++ {

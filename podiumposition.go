@@ -1,7 +1,8 @@
 package piscine
 
+// PodiumPosition sorts a slice of podium entries by the first character of the first element
+// using bubble sort. Returns the sorted [][]string.
 func PodiumPosition(podium [][]string) [][]string {
-	// compare := " "
 	if len(podium) == 0 {
 		return [][]string{}
 	}
@@ -16,10 +17,7 @@ func PodiumPosition(podium [][]string) [][]string {
 		}
 	}
 
-	// fmt.Println(len(podium))
 	for i := 0; i < len(podium); i++ {
-		// fmt.Println(podium[i][0])
-
 		for z := 0; z < len(podium)-1; z++ {
 			m := []byte(podium[z][0])
 			f := m[0]

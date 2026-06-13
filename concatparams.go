@@ -1,5 +1,7 @@
 package piscine
 
+// ConcatParams joins a slice of strings with newline separators
+// and returns the resulting string.
 func ConcatParams(args []string) string {
 	total := 0
 	for i := 0; i < len(args); i++ {

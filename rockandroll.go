@@ -1,17 +1,19 @@
 package piscine
 
+// RockAndRoll returns "rock" for even numbers, "roll" for multiples of 3,
+// "rock and roll" for multiples of 6, and error messages otherwise.
 func RockAndRoll(n int) string {
-	out := ""
 	if n < 0 {
-		out = "error: number is negative\n"
-	} else if n%2 == 0 && n%3 == 0 {
-		out = "rock and roll\n"
-	} else if n%2 == 0 {
-		out = "rock\n"
-	} else if n%3 == 0 {
-		out = "roll\n"
-	} else {
-		out = "error: non divisible\n"
+		return "error: number is negative\n"
 	}
-	return out
+	if n%2 == 0 && n%3 == 0 {
+		return "rock and roll\n"
+	}
+	if n%2 == 0 {
+		return "rock\n"
+	}
+	if n%3 == 0 {
+		return "roll\n"
+	}
+	return "error: non divisible\n"
 }

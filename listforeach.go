@@ -1,5 +1,6 @@
 package piscine
 
+// ListForEach applies the function f to each node in the linked list.
 func ListForEach(l *List, f func(*NodeL)) {
 	it := l.Head
 	for it != nil {
@@ -8,6 +9,7 @@ func ListForEach(l *List, f func(*NodeL)) {
 	}
 }
 
+// Add2_node adds 2 to an integer node's data or appends "2" to a string node's data.
 func Add2_node(node *NodeL) {
 	switch node.Data.(type) {
 	case int:
@@ -17,6 +19,7 @@ func Add2_node(node *NodeL) {
 	}
 }
 
+// Subtract3_node subtracts 3 from an integer node's data or appends "-3" to a string node's data.
 func Subtract3_node(node *NodeL) {
 	switch node.Data.(type) {
 	case int:

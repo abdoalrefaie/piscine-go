@@ -1,6 +1,6 @@
 package piscine
 
+// PointOne sets the integer pointed to by n to 1.
 func PointOne(n *int) {
-	x := 1
-	*n = x
+	*n = 1
 }

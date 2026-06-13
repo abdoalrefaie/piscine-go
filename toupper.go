@@ -1,16 +1,12 @@
 package piscine
 
+// ToUpper converts all lowercase letters in a string to uppercase.
 func ToUpper(s string) string {
-	arr := []byte(s)
-	length := len(arr)
-	out := []byte{}
-	for i := 0; i < length; i++ {
-		if arr[i] >= 97 && arr[i] <= 122 {
-			out = append(out, arr[i]-32)
-		} else {
-			out = append(out, arr[i])
+	out := []byte(s)
+	for i, c := range out {
+		if c >= 'a' && c <= 'z' {
+			out[i] = c - 32
 		}
 	}
-	out1 := string(out)
-	return out1
+	return string(out)
 }

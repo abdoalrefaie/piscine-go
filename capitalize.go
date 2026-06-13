@@ -1,21 +1,27 @@
 package piscine
 
+// Capitalize capitalizes the first letter of each word in a string
+// and lowercases the remaining letters. Words are separated by non-alphanumeric characters.
 func Capitalize(s string) string {
 	arr := []byte(s)
 	length := len(arr)
 	out := []byte{}
-	// stword := 0
 	firstword := 0
 
 	for i := 0; i < length; i++ {
-		if (arr[i] >= 97 && arr[i] <= 122) || (arr[i] >= 65 && arr[i] <= 90) || (arr[i] >= 48 && arr[i] <= 57) {
-			if (arr[i] >= 97 && arr[i] <= 122) && firstword == 0 {
+		isLower := arr[i] >= 97 && arr[i] <= 122
+		isUpper := arr[i] >= 65 && arr[i] <= 90
+		isDigit := arr[i] >= 48 && arr[i] <= 57
+		isAlphaNum := isLower || isUpper || isDigit
+
+		if isAlphaNum {
+			if isLower && firstword == 0 {
 				out = append(out, arr[i]-32)
 				firstword = 1
-			} else if ((arr[i] >= 65 && arr[i] <= 90) || (arr[i] >= 48 && arr[i] <= 57)) && firstword == 0 {
+			} else if (isUpper || isDigit) && firstword == 0 {
 				out = append(out, arr[i])
 				firstword = 1
-			} else if (arr[i] >= 65 && arr[i] <= 90) && firstword == 1 {
+			} else if isUpper && firstword == 1 {
 				out = append(out, arr[i]+32)
 			} else {
 				out = append(out, arr[i])
@@ -25,6 +31,5 @@ func Capitalize(s string) string {
 			firstword = 0
 		}
 	}
-	out1 := string(out)
-	return out1
+	return string(out)
 }

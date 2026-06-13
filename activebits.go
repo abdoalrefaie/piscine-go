@@ -1,5 +1,7 @@
 package piscine
 
+// ActiveBits returns the number of active (1) bits in the binary
+// representation of a non-negative integer using repeated division by 2.
 func ActiveBits(n int) int {
 	if n == 0 {
 		return 0

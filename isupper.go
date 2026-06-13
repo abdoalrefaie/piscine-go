@@ -1,17 +1,11 @@
 package piscine
 
+// IsUpper returns true if the string contains only uppercase letters (A-Z).
 func IsUpper(s string) bool {
-	arr := []byte(s)
-	length := len(arr)
-	upper := false
-	for i := 0; i < length; i++ {
-		if arr[i] >= 65 && arr[i] <= 90 {
-			upper = true
-		} else {
-			upper = false
-			break
-
+	for _, r := range s {
+		if r < 'A' || r > 'Z' {
+			return false
 		}
 	}
-	return upper
+	return len(s) > 0
 }

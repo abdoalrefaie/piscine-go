@@ -1,5 +1,7 @@
 package piscine
 
+// SplitWhiteSpaces splits a string by whitespace characters (space, newline, tab)
+// and returns a slice of non-empty substrings.
 func SplitWhiteSpaces(s string) []string {
 	out := []string{}
 	if s == "" {
@@ -14,7 +16,7 @@ func SplitWhiteSpaces(s string) []string {
 		if v != ' ' && v != '\n' && v != '\t' {
 			out[count] = out[count] + string(v)
 			space = false
-		} else if space == false {
+		} else if !space {
 			count++
 			out = append(out, "")
 			space = true
@@ -29,24 +31,3 @@ func SplitWhiteSpaces(s string) []string {
 
 	return out1
 }
-
-/* func SplitWhiteSpaces(s string) []string {
-	str := []byte{}
-	out := []string{}
-	for _, v := range s {
-		if (v == ' ' || v == '\n' || v == '\t') && len(str) != 0 {
-			out = append(out, string(str))
-			str = []byte{}
-			continue
-		} else {
-			str = append(str, byte(v))
-		}
-		if v == ' ' || v == '\n' || v == '\t' {
-			continue
-		}
-	}
-	if len(str) != 0 {
-		out = append(out, string(str))
-	}
-	return out
-} */

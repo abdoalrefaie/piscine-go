@@ -1,9 +1,10 @@
 package piscine
 
+// LastRune returns the last rune of a string. Returns a space if the string is empty.
 func LastRune(s string) rune {
-	count := ' '
+	var last rune
 	for _, r := range s {
-		count = r
+		last = r
 	}
-	return count
+	return last
 }

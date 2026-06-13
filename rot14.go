@@ -1,34 +1,27 @@
 package piscine
 
+// Rot14 applies the ROT14 cipher to a string, shifting each letter by 14 positions
+// and wrapping around the alphabet. Non-alphabetic characters are left unchanged.
 func Rot14(s string) string {
 	var out string
-	var check byte
 	for _, r := range s {
-		if r >= 65 && r <= 90 {
+		if r >= 'A' && r <= 'Z' {
 			m := byte(r + 14)
-			check = m
-			if check <= 90 {
-				out = out + string(rune(m))
-				continue
+			if m <= 'Z' {
+				out = out + string(m)
 			} else {
-				m = byte((r + 14 - 90) + 64)
-				out = out + string(rune(m))
-				continue
+				out = out + string(byte((r+14-'Z')+'A'-1))
 			}
-		}
-		if r >= 97 && r <= 122 {
+		} else if r >= 'a' && r <= 'z' {
 			m := byte(r + 14)
-			check = m
-			if check <= 122 {
-				out = out + string(rune(m))
-				continue
+			if m <= 'z' {
+				out = out + string(m)
 			} else {
-				m = byte((r + 14 - 122) + 96)
-				out = out + string(rune(m))
-				continue
+				out = out + string(byte((r+14-'z')+'a'-1))
 			}
+		} else {
+			out = out + string(r)
 		}
-		out = out + string(r)
 	}
 	return out
 }

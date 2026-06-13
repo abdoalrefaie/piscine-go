@@ -1,5 +1,6 @@
 package piscine
 
+// AlphaCount returns the number of alphabetic characters (A-Z, a-z) in a string.
 func AlphaCount(s string) int {
 	arr := []byte(s)
 	length := len(arr)

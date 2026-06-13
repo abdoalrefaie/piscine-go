@@ -1,5 +1,6 @@
 package piscine
 
+// Join concatenates the elements of a string slice with the specified separator.
 func Join(strs []string, sep string) string {
 	out := ""
 	for i := 0; i < len(strs); i++ {

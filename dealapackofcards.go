@@ -1,9 +1,9 @@
 package piscine
 
-import (
-	"fmt"
-)
+import "fmt"
 
+// DealAPackOfCards splits a deck of 12 cards into 4 hands of 3 cards each
+// and prints each player's hand.
 func DealAPackOfCards(deck []int) {
 	count := 0
 	for i := 0; i < 4; i++ {

@@ -1,8 +1,6 @@
 package piscine
 
+// Swap exchanges the values of two integers using pointers.
 func Swap(a *int, b *int) {
-	y := *a
-	x := *b
-	*b = y
-	*a = x
+	*a, *b = *b, *a
 }

@@ -1,15 +1,6 @@
 package piscine
 
-/* type NodeL struct {
-	Data interface{}
-	Next *NodeL
-} */
-
-/* type List struct {
-	Head *NodeL
-	Tail *NodeL
-} */
-
+// ListPushBack adds a new node with the given data at the end of the linked list.
 func ListPushBack(l *List, data interface{}) {
 	nn := &NodeL{Data: data}
 

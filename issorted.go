@@ -1,19 +1,20 @@
 package piscine
 
+// IsSorted checks if a slice is sorted according to the comparison function f.
+// f returns a negative number if a < b, positive if a > b, and 0 if equal.
 func IsSorted(f func(a, b int) int, a []int) bool {
-	out := true
-	up := false
+	if len(a) < 2 {
+		return true
+	}
+	ascending := f(a[0], a[1]) <= 0
 	for i := 0; i < len(a)-1; i++ {
-		if f(a[0], a[1]) < 0 && i == 0 {
-			up = true
+		cmp := f(a[i], a[i+1])
+		if ascending && cmp > 0 {
+			return false
 		}
-		if f(a[i], a[i+1]) > 0 && up == true && i != 0 {
-			out = false
-			return out
-		} else if f(a[i], a[i+1]) < 0 && up == false && i != 0 {
-			out = false
-			return out
+		if !ascending && cmp < 0 {
+			return false
 		}
 	}
-	return out
+	return true
 }

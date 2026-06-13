@@ -1,36 +1,32 @@
 package piscine
 
+// TrimAtoi extracts the first integer substring from a string and converts it to int.
+// A leading '-' before any digit makes the number negative.
 func TrimAtoi(s string) int {
 	arr := []byte(s)
-	length := len(arr)
 	out := []byte{}
 	negative := 0
-	nonegative := 0
-	for i := 0; i < length; i++ {
-		if arr[i] >= 48 && arr[i] <= 57 {
-			out = append(out, arr[i]-48)
+	hasDigit := 0
+	for i := 0; i < len(arr); i++ {
+		if arr[i] >= '0' && arr[i] <= '9' {
+			out = append(out, arr[i]-'0')
 			if negative == 0 {
-				nonegative = 1
+				hasDigit = 1
 			}
-		} else if arr[i] == 45 {
+		} else if arr[i] == '-' {
 			negative = 1
 		}
 	}
 
-	lenout := len(out)
 	numout := 0
 	power := 1
-	for i := lenout - 1; i >= 0; i-- {
-		if lenout-1 == i {
-			power = 1
-		} else {
+	for i := len(out) - 1; i >= 0; i-- {
+		numout = numout + (int(out[i]) * power)
+		if i > 0 {
 			power = 10 * power
 		}
-
-		numout = numout + (int(out[i]) * power)
-
 	}
-	if negative == 1 && nonegative != 1 {
+	if negative == 1 && hasDigit != 1 {
 		numout = numout * -1
 	}
 	return numout

@@ -5,16 +5,17 @@ import (
 	"os"
 )
 
+// Sudoku is a partial Sudoku board analyzer that reads a 9x9 grid from
+// command-line arguments, prints it, and finds rows/columns where '1' is missing
+// and '3' is present. It also identifies which 3x3 boxes are missing a given digit.
 func main() {
 	m := os.Args[1:]
-	var a []byte
 	array := [][]byte{}
 	for i := 0; i < len(m); i++ {
-		a = []byte(m[i])
+		a := []byte(m[i])
 		array = append(array, []byte{})
 		for z := 0; z < len(a); z++ {
 			array[i] = append(array[i], a[z])
-			// fmt.Println(string(array[i]))
 		}
 	}
 
@@ -35,7 +36,6 @@ func main() {
 			}
 		}
 	}
-	// fmt.Println(rows)
 
 	col := []int{}
 	for i := 0; i < 9; i++ {
@@ -48,22 +48,16 @@ func main() {
 		}
 	}
 
-	// fmt.Println(col)
-
 	count := -1
 	farray := [][]int{}
 	farray = append(farray, []int{})
 	for _, v := range rows {
-		// farray = append(farray, []int{})
 		for _, l := range col {
 			if array[v][l] == '.' {
 				count++
 				fmt.Println(v, l)
-				// if v != 0 && l != 0 {
 				farray[count] = append(farray[count], v, l)
 				farray = append(farray, []int{})
-				//}
-				//fmt.Println(farray[count])
 			}
 		}
 	}
@@ -78,10 +72,10 @@ func main() {
 	fmt.Println(possibleBoxes(array, '1'))
 }
 
+// possibleBoxes returns the indices of 3x3 boxes that do NOT contain the given byte.
 func possibleBoxes(grid [][]byte, ch byte) []int {
-	has := [9]bool{} // has[box] = true if box contains ch
+	has := [9]bool{}
 
-	// scan grid once
 	for r := 0; r < 9; r++ {
 		for c := 0; c < 9; c++ {
 			if grid[r][c] == ch {
@@ -91,7 +85,6 @@ func possibleBoxes(grid [][]byte, ch byte) []int {
 		}
 	}
 
-	// collect boxes that do NOT contain ch
 	res := []int{}
 	for box := 0; box < 9; box++ {
 		if !has[box] {

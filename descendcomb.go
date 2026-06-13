@@ -2,6 +2,8 @@ package piscine
 
 import "github.com/01-edu/z01"
 
+// DescendComb prints all unique two-digit combinations in descending order,
+// separated by commas and spaces, ending with the highest combination.
 func DescendComb() {
 	for i := 99; i >= 0; i-- {
 		for z := i - 1; z >= 0; z-- {

@@ -1,5 +1,7 @@
 package piscine
 
+// Index returns the index of the first occurrence of toFind in s.
+// Returns 0 if toFind is empty, or -1 if not found.
 func Index(s string, toFind string) int {
 	x := 0
 	y := 0

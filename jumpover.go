@@ -1,5 +1,7 @@
 package piscine
 
+// JumpOver returns a string containing every third character of the input,
+// followed by a newline.
 func JumpOver(str string) string {
 	out := ""
 	for i, v := range str {

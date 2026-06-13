@@ -1,21 +1,15 @@
 package piscine
 
-type food struct {
-	preptime int
-}
-
+// FoodDeliveryTime returns the preparation time in minutes for a given menu item.
+// Returns 404 for unknown items. Burger: 15min, Chips: 10min, Nuggets: 12min.
 func FoodDeliveryTime(order string) int {
-	var out food
 	switch order {
 	case "burger":
-		out.preptime = 15
-		return out.preptime
+		return 15
 	case "chips":
-		out.preptime = 10
-		return out.preptime
+		return 10
 	case "nuggets":
-		out.preptime = 12
-		return out.preptime
+		return 12
 	}
 	return 404
 }

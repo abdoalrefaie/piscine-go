@@ -5,11 +5,14 @@ import (
 	"os"
 )
 
+// test implements a Unix-style options parser using bitwise flags.
+// It accepts command-line arguments like "-ab" to set bits for options 'a' and 'b',
+// prints the 32-bit binary representation, and the integer value.
+// "-h" displays help.
 func main() {
 
 	args := os.Args[1:]
 
-	// لو مفيش arguments
 	if len(args) == 0 {
 		fmt.Println("options: abcdefghijklmnopqrstuvwxyz")
 		return
@@ -19,7 +22,6 @@ func main() {
 
 	for _, arg := range args {
 
-		// لازم يبدأ بـ -
 		if len(arg) < 2 || arg[0] != '-' {
 			fmt.Println("Invalid Option")
 			return
@@ -29,24 +31,20 @@ func main() {
 
 			letter := arg[i]
 
-			// لو -h و جاية لوحدها في argument
 			if letter == 'h' && i == 1 {
 				fmt.Println("options: abcdefghijklmnopqrstuvwxyz")
 				return
 			}
 
-			// نتأكد إنه حرف من a لـ z
 			if letter < 'a' || letter > 'z' {
 				fmt.Println("Invalid Option")
 				return
 			}
 
-			// نشغل الـ bit
 			options |= 1 << (letter - 'a')
 		}
 	}
 
-	// نطبع 32 bit
 	for i := 31; i >= 0; i-- {
 
 		if i != 31 && (i+1)%8 == 0 {
@@ -61,7 +59,7 @@ func main() {
 	}
 	fmt.Println()
 	fmt.Println(options)
-	
+
 }
 
 /* func main() {

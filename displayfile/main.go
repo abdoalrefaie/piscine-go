@@ -5,6 +5,9 @@ import (
 	"os"
 )
 
+// displayfile reads the contents of "quest8.txt" up to 15 bytes and prints them.
+// It expects exactly one command-line argument (the program name), and prints
+// "File name missing" or "Too many arguments" accordingly.
 func main() {
 	file, err := os.Open("quest8.txt")
 

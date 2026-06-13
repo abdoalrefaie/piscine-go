@@ -1,15 +1,6 @@
 package piscine
 
-/* type NodeL struct {
-	Data interface{}
-	Next *NodeL
-}
-
-type List struct {
-	Head *NodeL
-	Tail *NodeL
-}
- */
+// ListPushFront adds a new node with the given data at the front of the linked list.
 func ListPushFront(l *List, data interface{}) {
 	nn := NodeL{Data: data}
 	if l.Head == nil {
@@ -17,7 +8,7 @@ func ListPushFront(l *List, data interface{}) {
 		l.Tail = &nn
 	} else {
 		l.Tail.Next = &nn
-		l.Tail = &nn 
+		l.Tail = &nn
 	}
 }
 

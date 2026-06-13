@@ -1,17 +1,12 @@
 package piscine
 
+// IsPrintable returns true if the string contains only printable ASCII characters
+// (rune values 32-127 inclusive).
 func IsPrintable(s string) bool {
-	arr := []byte(s)
-	length := len(arr)
-	upper := false
-	for i := 0; i < length; i++ {
-		if arr[i] >= 32 && arr[i] <= 127 {
-			upper = true
-		} else {
-			upper = false
-			break
-
+	for _, r := range s {
+		if r < 32 || r > 126 {
+			return false
 		}
 	}
-	return upper
+	return len(s) > 0
 }

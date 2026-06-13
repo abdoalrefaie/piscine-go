@@ -1,17 +1,12 @@
 package piscine
 
+// IsLower returns true if the string contains only lowercase letters (a-z).
 func IsLower(s string) bool {
 	arr := []byte(s)
-	length := len(arr)
-	upper := false
-	for i := 0; i < length; i++ {
-		if arr[i] >= 97 && arr[i] <= 122 {
-			upper = true
-		} else {
-			upper = false
-			break
-
+	for i := 0; i < len(arr); i++ {
+		if arr[i] < 97 || arr[i] > 122 {
+			return false
 		}
 	}
-	return upper
+	return len(arr) > 0
 }

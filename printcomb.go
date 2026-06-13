@@ -2,6 +2,8 @@ package piscine
 
 import "github.com/01-edu/z01"
 
+// PrintComb prints all unique three-digit combinations in ascending order
+// where each digit is less than the next (e.g. 012, 013, ..., 789).
 func PrintComb() {
 	for i := '0'; i <= '9'; i++ {
 		for j := '0'; j <= '9'; j++ {
