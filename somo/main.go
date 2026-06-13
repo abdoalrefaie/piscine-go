@@ -5,14 +5,6 @@ import (
 	"os"
 )
 
-/*
-We need to:
-1) Read the sudoku from command-line arguments
-2) Validate the input
-3) Solve the sudoku using backtracking
-4) Make sure there is ONLY ONE solution
-5) Print the solution or "Error"
-*/
 
 // Count how many solutions we find
 var solutions int
@@ -70,16 +62,10 @@ func main() {
 		return
 	}
 
-	// ------------------------------------------------
-	// STEP 4: Solve the sudoku using backtracking
-	// ------------------------------------------------
 	solve(&grid)
 
-	// ------------------------------------------------
-	// STEP 5: Check number of solutions
-	// Valid sudoku must have EXACTLY one solution
-	// ------------------------------------------------
 	if solutions != 1 {
+		fmt.Println("momo")
 		fmt.Println("Error")
 		return
 	}

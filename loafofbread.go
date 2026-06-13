@@ -1,37 +1,32 @@
 package piscine
 
+import "fmt"
+
 func LoafOfBread(str string) string {
-	//str1 := ""
-	/*for _, v := range str {
-		if v != ' ' {
-			str1 = str1 + string(v)
-		}
-	}*/
-	if str == " " || str == "" {
-		return "\n"
-	}
-	if len(str) < 5 {
-		return "Invalid Output\n"
-	}
-	str2 := ""
 	count := 0
-	for i, v := range str {
-		// fmt.Println(i)
-		if i == 0 && v == ' ' {
-			continue
-		}
-		if (count+1)%6 != 0 && i != 0 && v == ' ' {
-			continue
-		}
-		if (count+1)%6 == 0 && i != 0 && i != len(str)-1 {
-			str2 = str2 + " "
-		} else if (count+1)%6 == 0 && i != 0 && i == len(str)-1 {
-			str2 = str2
-		} else {
+	str2 := ""
+	for _, v := range str {
+		if v != ' ' && (count+1)%6 != 0 {
 			str2 = str2 + string(v)
+			count++
+		} else if v != ' ' && (count+1)%6 == 0 {
+			str2 = str2
+			count++
+		} else if v == ' ' && (count+1)%6 == 0 {
+			str2 = str2 + string(v)
+			count++
 		}
-		count++
 	}
-	str2 = str2 + "\n"
-	return str2
+	fmt.Println(str2)
+	str3 := ""
+	for i, v := range str2 {
+		if (i+1)%5 == 0 {
+			str3 = str3 + string(v)
+			str3 = str3 + " "
+		} else if (i+1)%5 != 0 {
+			str3 = str3 + string(v)
+		}
+	}
+	str3 = str3 + "\n"
+	return str3
 }

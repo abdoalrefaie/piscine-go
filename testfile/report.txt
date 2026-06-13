@@ -1,0 +1,6 @@
+[INFO] App started
+[ERROR] Null pointer
+[WARNING] Disk space low
+[INFO] Request received
+[INFO] Request received
+[ERROR] Timeout

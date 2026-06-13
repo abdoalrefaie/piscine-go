@@ -1,5 +1,7 @@
 package piscine
 
+import "fmt"
+
 func ListReverse(l *List) {
 	if l.Head == nil {
 		return
@@ -13,6 +15,7 @@ func ListReverse(l *List) {
 		current = current.Next
 	}
 
+	fmt.Println(values)
 	// نمشي تاني ونغير القيم بالعكس
 	current = l.Head
 	for i := len(values) - 1; i >= 0; i-- {
